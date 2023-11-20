@@ -10,11 +10,11 @@ i := 5
 In this case, the type of the variable will be inferred from the type of the initializer expression.
 ## Mutability
 By default, variables are declared as immutable, meaning their values cannot be changed after their initial declaration. However, variables can be declared as mutable via the `mut` keyword, which must precede the variable's name, no matter which declaration option is used. For example, a variable can be declared as mutable like so:
-#### Long syntax:
+#### Long syntax
 ```
 let mut i: int = 5
 ```
-#### Short syntax:
+#### Short syntax
 ```
 mut i := 5
 ```

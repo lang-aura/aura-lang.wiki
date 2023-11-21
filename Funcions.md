@@ -30,7 +30,7 @@ will set the value of the parameter `i` to `6`, and
 ```
 f()
 ```
-will set the value of the parameter `i` to its default value of `5`.
+will set the value of the parameter `i` to its default value of `5`. Default values must be literal values (i.e. `1` or `"Hello world"`). Supplying, for example, a variable as a default value will result in a parsing error.
 ## Anonymous Functions
 Functions are not required to have a name, in which case they are called anonymous functions, and they are declared in the same way as named functions, just without a name.
 ```

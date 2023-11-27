@@ -19,3 +19,8 @@ Classes must explicitly implement an interface, which is done like so:
 class Greeter : IGreeter { ... }
 ```
 In this case, the `Greeter` class must implement the `say_hi` method defined in the `IGreeter` interface, and its implementation of the `say_hi` method must be marked with the `pub` visibility modifier. Failure to do so will result in an error during the compilation process.
+
+Classes can implement any number of interfaces. When implementing more than one interface, the interfaces should be separated by a comma, like so:
+```
+class Greeter : IGreeter, ISmallTalker { ... }
+```

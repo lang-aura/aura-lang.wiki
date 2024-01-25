@@ -11,6 +11,11 @@ Return types are declared with an `->` and the return type following the functio
 ```
 fn f(i: int) -> string { ... }
 ```
+Return types are not required to be just a single value. Instead, functions can return tuples containing multiple values. It is important to note that tuples in Aura are not first-class data structures. Function return values are the only context in which tuples may be used.
+```
+fn f(i: int) -> (string, error) { ... }
+```
+
 When declaring a return type, all code paths of the function's body must return a value matching the type of the function's signature. Values are returned from a function via the `return` keyword, like so:
 ```
 fn f() -> int {

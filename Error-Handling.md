@@ -1,3 +1,25 @@
+## The `result` type
+
+A `result` type is a compound type that can contain either a success value or a failure value. It cannot contain both a success value and a failure value at the same time; instead, it will contain one or the other. The `result` type is notated like so:
+```
+result[string]
+```
+This represents a `result` type whose success value will be a string. When notating a `result` type, you do not need to specify the failure type because, at least for now, Aura only contains one error type, so the failure type is inferred to be Aura's built-in `error` type.
+
+To instantiate a success value, the built-in `ok()` function can be used. When calling the `ok` function, a value whose type matches the result's success type should be passed in as a parameter. As an example:
+```
+fn f() -> result[string] {
+    return ok("Hello world")
+}
+```
+Because the function `f` is returning a result, we cannot return a "raw" string - that would result in a compilation error. Instead, we must wrap the string literal "Hello world" with the `ok` function. We could also do this:
+```
+fn f() -> result[string] {
+    return err("Helpful error message")
+}
+```
+In this case, we can return an error value with the `err` function because the `result` type can contain either a success value (in this case,  a string) or an error value.
+
 ## The `error` type
 
 Aura provides a first-class `error` type. A new error can be instantiated calling the built-in function `err`, like so:

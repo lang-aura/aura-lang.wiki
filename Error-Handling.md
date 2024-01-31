@@ -6,13 +6,13 @@ result[string]
 ```
 This represents a `result` type whose success value will be a string. When notating a `result` type, you do not need to specify the failure type because, at least for now, Aura only contains one error type, so the failure type is inferred to be Aura's built-in `error` type.
 
-To instantiate a success value, the built-in `ok()` function can be used. When calling the `ok` function, a value whose type matches the result's success type should be passed in as a parameter. As an example:
+When returning a success value, we can return a "raw" value matching the type of the result's success type. As an example:
 ```
 fn f() -> result[string] {
-    return ok("Hello world")
+    return "Hello world"
 }
 ```
-Because the function `f` is returning a result, we cannot return a "raw" string - that would result in a compilation error. Instead, we must wrap the string literal "Hello world" with the `ok` function. We could also do this:
+We can also return an error as the result's failure type:
 ```
 fn f() -> result[string] {
     return err("Helpful error message")
